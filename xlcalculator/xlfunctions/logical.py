@@ -78,7 +78,10 @@ def IF(
     """
     # Use delayed evaluation to only evaluate the true or false value but not
     # both.
-    return value_if_true() if logical_test() else value_if_false()
+    if logical_test():
+        return value_if_true() if callable(value_if_true) else value_if_true
+    else:
+        return value_if_false() if callable(value_if_false) else value_if_false
 
 
 @xl.register()
