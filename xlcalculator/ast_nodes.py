@@ -155,12 +155,13 @@ class RangeNode(OperandNode):
                 row_cells = []
                 for col_addr in range_row:
                     cell = context.eval_cell(col_addr)
-                    if cell.value == '' or cell.value is None:
-                        empty_col += 1
-                        if empty_col > MAX_EMPTY:
-                            break
-                    else:
-                        empty_col = 0
+                    if not isinstance(cell, float):
+                        if cell.value == '' or cell.value is None:
+                            empty_col += 1
+                            if empty_col > MAX_EMPTY:
+                                break
+                        else:
+                            empty_col = 0
                     row_cells.append(cell)
                 if not row_cells:
                     empty_row += 1
