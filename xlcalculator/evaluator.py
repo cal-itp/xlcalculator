@@ -47,6 +47,8 @@ class Evaluator:
         # Although defined names have been resolved in Model.create_node()
         # we need to attempt to resolve defined names as we might have been
         # given one in argument addr.
+        addr = addr.replace("$", "")
+
         if addr not in self.model.defined_names:
             return addr
 

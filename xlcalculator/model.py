@@ -226,7 +226,7 @@ class ModelCompiler:
         """Add defined ranges to model."""
         for name in self.defined_names:
             cell_address = self.defined_names[name]
-            cell_address = cell_address.replace('$', '')
+            cell_address = cell_address.replace('$', '').replace("'", "")
 
             # a cell has an address like; Sheet1!A1
             if ':' not in cell_address:
